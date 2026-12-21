@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudioX 学习站 · 给会 VBA 的财务人的 RPA 入门</title>
+<meta name="description" content="UiPath StudioX 入门与问题检索：VBA 对照、常用活动速查、常见问题搜索。">
+<style>
+:root{--teal:#0f766e;--teal-d:#0b4f4a;--teal-l:#e6f4f2;--orange:#ea580c;--orange-l:#fff1e6;--ink:#1f2937;--muted:#64748b;--line:#e2e8f0;--bg:#f7faf9;--card:#fff;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:1060px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav .brand{font-weight:800;color:var(--teal-d);font-size:17px;white-space:nowrap}
+nav .brand span{color:var(--orange)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav .links a{color:var(--ink);font-size:14px;padding:5px 10px;border-radius:999px}
+nav .links a:hover{background:var(--teal-l);text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+.hero{background:linear-gradient(135deg,var(--teal-d),var(--teal) 60%,#12877c);color:#fff;border-radius:0 0 22px 22px;padding:44px 28px 36px;margin:0 -16px 28px}
+.hero .kicker{letter-spacing:.18em;font-size:12px;opacity:.85;text-transform:uppercase}
+.hero h1{font-size:34px;line-height:1.25;margin:8px 0 10px}
+.hero p{max-width:680px;opacity:.95}
+.hero .cta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px}
+.btn-o{background:var(--orange);color:#fff}
+.btn-w{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn:hover{text-decoration:none;opacity:.92}
+section{margin-top:40px;scroll-margin-top:70px}
+h2{font-size:24px;color:var(--teal-d);margin-bottom:6px}
+h2 .no{color:var(--orange);margin-right:8px}
+.sub{color:var(--muted);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:17px;color:var(--teal-d);margin-bottom:6px}
+.card p{font-size:14.5px;color:#374151}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:14.5px}
+th{background:var(--teal-l);color:var(--teal-d);text-align:left;padding:10px 12px}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+td code,.act code{background:var(--orange-l);color:#9a3412;padding:1px 6px;border-radius:6px;font-size:13.5px;font-family:Consolas,Menlo,monospace;white-space:nowrap}
+.note{background:var(--orange-l);border-left:4px solid var(--orange);border-radius:8px;padding:12px 16px;font-size:14.5px;margin-top:14px}
+.act-group{margin-bottom:16px}
+.act-group h3{font-size:16px;color:#fff;background:var(--teal);display:inline-block;padding:3px 14px;border-radius:999px;margin-bottom:10px}
+.act{display:flex;gap:12px;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;align-items:baseline;flex-wrap:wrap}
+.act .name{min-width:210px;font-weight:700}
+.act .desc{color:#374151;font-size:14.5px;flex:1;min-width:200px}
+.searchbox{background:#fff;border:2px solid var(--teal);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(15,118,110,.10)}
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;outline:none;min-width:0}
+.searchrow input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-l)}
+.searchrow button{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:0 18px;font-size:15px;font-weight:700;cursor:pointer}
+.chips{margin-top:12px;display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--teal);color:var(--teal-d)}
+.count{color:var(--muted);font-size:14px;margin:6px 2px 14px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.faq h3{font-size:17px;color:var(--teal-d);margin-bottom:8px}
+.faq .tags{margin-bottom:8px}
+.tag{display:inline-block;background:var(--teal-l);color:var(--teal-d);font-size:12px;border-radius:999px;padding:2px 9px;margin:0 5px 4px 0}
+.faq p{font-size:14.5px;color:#374151;margin-bottom:6px}
+.faq b.lbl{color:var(--orange)}
+.faq ol{margin:4px 0 4px 20px;font-size:14.5px;color:#374151}
+.faq.hidden{display:none}
+.noresult{display:none;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted)}
+.steps{counter-reset:st;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step::before{counter-increment:st;content:counter(st);display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+.step h3{font-size:16.5px;color:var(--teal-d);margin-bottom:5px}
+.step p{font-size:14.5px;color:#374151}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.res a.card{display:block;color:var(--ink)}
+.res a.card:hover{text-decoration:none;border-color:var(--teal)}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13.5px}
+footer li{margin:4px 0 4px 18px;word-break:break-all}
+@media(max-width:640px){.hero h1{font-size:27px}.act .name{min-width:0}nav .links a{padding:4px 7px;font-size:13px}}
+</style>
+</head>
+<body>
+<nav><div class="inner">
+<div class="brand">StudioX <span>学习站</span></div>
+<div class="links">
+<a href="#concepts">基本概念</a><a href="#activities">活动速查</a><a href="#faq">问题检索</a><a href="#tips">邪修学习法</a><a href="#resources">官方资源</a>
+</div></div></nav>
+<div class="wrap">
+<header class="hero">
+<div class="kicker">UiPath StudioX · RPA 入门</div>
+<h1>给会 VBA 的财务人的<br>StudioX 入门 + 问题检索</h1>
+<p>不用从零学编程：把 VBA 逻辑翻译成拖拽活动。遇到问题先在这里搜，搜不到再问人——本站的问题库会越用越全。</p>
+<div class="cta"><a class="btn btn-o" href="#faq">先搜问题</a><a class="btn btn-w" href="#concepts">从概念开始</a></div>
+</header>
+
+<section id="concepts">
+<h2><span class="no">01</span>基本概念</h2>
+<p class="sub">先搞懂四个词和一张对照表，就能开始搭第一个流程。</p>
+<div class="grid">
+<div class="card"><h3>RPA 是什么</h3><p>机器人流程自动化：软件机器人模拟人在屏幕上的操作——打开系统、点按钮、填字段、抄数据、发邮件。规则固定、重复量大、跨系统搬运的活最适合它；纯 Excel 计算继续用 PowerQuery / VBA，又稳又快。</p></div>
+<div class="card"><h3>StudioX vs Studio</h3><p>StudioX 是 UiPath Studio 里的业务用户模式（citizen developer），拖拽活动、不用写代码，面向日常办公自动化；Studio 是专业开发模式，活动更全、可以写表达式和代码，面向复杂流程。StudioX 项目可以在 Studio 里打开继续加工，反过来不行。</p></div>
+<div class="card"><h3>流程 / 活动 / 变量</h3><p><b>流程（Workflow）</b>就是一个 Sub；<b>活动（Activity）</b>是流程里的每一步语句，拖进来配参数；<b>变量</b>在活动之间传值，多数活动把输出「保存为变量」后，下一步就能从 Plus（+）菜单里选它。</p></div>
+<div class="card"><h3>选择器（Selector）</h3><p>机器人靠选择器在屏幕上认元素——相当于元素的「身份证」，记录窗口、控件类型、文字等属性。界面改版、标题带动态编号时选择器容易失效，这是 RPA 最脆弱的地方，也是报错最常见的原因。</p></div>
+</div>
+<div style="height:16px"></div>
+<table>
+<tr><th style="width:34%">VBA</th><th>StudioX</th><th style="width:36%">说明</th></tr>
+<tr><td><code>Sub / Function</code></td><td>工作流（Workflow）</td><td>一个流程就是一个 Sub</td></tr>
+<tr><td><code>Dim x As String</code></td><td>变量</td><td>多在活动的输出里生成，再被后续活动引用</td></tr>
+<tr><td><code>If ... Then</code></td><td><code>If</code> 活动</td><td>条件判断，Then / Else 两个分支往里拖活动</td></tr>
+<tr><td><code>For Each / For i</code></td><td><code>For Each Excel Row</code>、<code>Repeat Number of Times</code></td><td>遍历表格行，或固定次数重复</td></tr>
+<tr><td><code>Cells(r,c).Value</code> 读写</td><td><code>Read Cell Value</code> / <code>Write Cell</code></td><td>读写单个单元格</td></tr>
+<tr><td><code>Range</code> 整块区域</td><td><code>Read Range</code></td><td>整块读成数据表再循环处理</td></tr>
+<tr><td><code>Workbooks.Open</code></td><td><code>Use Excel File</code></td><td>先把文件作为资源打开，后续 Excel 活动都放在它里面</td></tr>
+<tr><td><code>MsgBox</code></td><td><code>Message Box</code></td><td>弹窗提示，会暂停流程等点击——调试看变量也用它</td></tr>
+<tr><td><code>InputBox</code></td><td><code>Input Dialog</code></td><td>运行时让用户输入</td></tr>
+<tr><td><code>On Error GoTo</code></td><td><code>Try Catch</code></td><td>出错走异常分支，不让流程直接崩</td></tr>
+<tr><td><code>Application.Wait</code></td><td><code>Delay</code> / <code>Check App State</code></td><td>等界面加载；优先等「元素出现」而不是死等秒数</td></tr>
+<tr><td><code>Debug.Print</code></td><td><code>Write Line</code></td><td>把信息打到 Output 面板，不打断流程</td></tr>
+</table>
+<div class="note"><b>和 VBA 最大的三点区别：</b>①界面操作靠选择器认元素，界面变了就可能失效；②系统和网页要加载时间，没等完就操作是随机报错的头号原因；③弹窗、超时、数据缺失随时发生，每一步都要想好失败了重试、跳过还是报错。</div>
+</section>
+
+<section id="activities">
+<h2><span class="no">02</span>常用活动速查</h2>
+<p class="sub">活动名以 UiPath 官方文档为准。在 StudioX 的活动面板里直接搜英文名即可找到。</p>
+
+<div class="act-group"><h3>Excel</h3>
+<div class="act"><span class="name"><code>Use Excel File</code></span><span class="desc">把 Excel 文件作为资源打开，其他 Excel 活动放在它里面</span></div>
+<div class="act"><span class="name"><code>Read Cell Value</code> / <code>Write Cell</code></span><span class="desc">读 / 写单个单元格</span></div>
+<div class="act"><span class="name"><code>Read Range</code></span><span class="desc">整块区域读成数据表</span></div>
+<div class="act"><span class="name"><code>For Each Excel Row</code></span><span class="desc">逐行循环，里面用 CurrentRow 取当前行各列</span></div>
+<div class="act"><span class="name"><code>Copy/Paste Range</code></span><span class="desc">复制粘贴区域（可只复制公式）</span></div>
+<div class="act"><span class="name"><code>Append Range</code></span><span class="desc">把数据追加到区域末尾</span></div>
+<div class="act"><span class="name"><code>Delete Rows</code></span><span class="desc">删除指定行</span></div>
+<div class="act"><span class="name"><code>Find First/Last Data Row</code></span><span class="desc">找数据起始 / 结束行，定循环范围</span></div>
+<div class="act"><span class="name"><code>Find/Replace Value</code></span><span class="desc">查找替换单元格内容</span></div>
+<div class="act"><span class="name"><code>Create Pivot Table</code></span><span class="desc">创建数据透视表</span></div>
+</div>
+
+<div class="act-group"><h3>文件与文件夹</h3>
+<div class="act"><span class="name"><code>For Each File in Folder</code></span><span class="desc">遍历文件夹里每个文件，批量处理</span></div>
+<div class="act"><span class="name"><code>Copy File</code> / <code>Move File</code> / <code>Rename File</code></span><span class="desc">复制 / 移动 / 重命名文件</span></div>
+<div class="act"><span class="name"><code>Create Folder</code></span><span class="desc">新建文件夹（如按日期建归档目录）</span></div>
+<div class="act"><span class="name"><code>File Exists</code> / <code>Folder Exists</code></span><span class="desc">先判断存不存在，再决定走哪条分支</span></div>
+<div class="act"><span class="name"><code>Select File</code></span><span class="desc">运行时弹窗让用户选文件</span></div>
+<div class="act"><span class="name"><code>Compress/Zip Files</code></span><span class="desc">把文件打包成 zip</span></div>
+</div>
+
+<div class="act-group"><h3>邮件（Outlook）</h3>
+<div class="act"><span class="name"><code>Use Desktop Outlook App</code></span><span class="desc">把桌面 Outlook 账户作为资源，邮件活动放在它里面</span></div>
+<div class="act"><span class="name"><code>Send Email</code></span><span class="desc">发邮件，可带附件</span></div>
+<div class="act"><span class="name"><code>For Each Email</code></span><span class="desc">逐封遍历邮件</span></div>
+<div class="act"><span class="name"><code>Save Email Attachments</code></span><span class="desc">保存邮件附件到文件夹</span></div>
+<div class="act"><span class="name"><code>Reply to Email</code> / <code>Forward Email</code></span><span class="desc">回复 / 转发邮件</span></div>
+</div>
+
+<div class="act-group"><h3>界面操作</h3>
+<div class="act"><span class="name"><code>Use Application/Browser</code></span><span class="desc">指定要操作的桌面应用或网页，其他界面活动放在它里面</span></div>
+<div class="act"><span class="name"><code>Click</code></span><span class="desc">点击按钮、链接等元素</span></div>
+<div class="act"><span class="name"><code>Type Into</code></span><span class="desc">往输入框打字（可先清空字段）</span></div>
+<div class="act"><span class="name"><code>Get Text</code></span><span class="desc">读取界面上显示的文字</span></div>
+<div class="act"><span class="name"><code>Select Item</code></span><span class="desc">从下拉框选一项</span></div>
+<div class="act"><span class="name"><code>Check/Uncheck</code></span><span class="desc">勾选 / 取消勾选复选框</span></div>
+<div class="act"><span class="name"><code>Extract Table Data</code></span><span class="desc">把网页 / 界面上的表格整表抓下来</span></div>
+<div class="act"><span class="name"><code>Check App State</code></span><span class="desc">等某个元素出现（或消失）再继续，代替死等</span></div>
+<div class="act"><span class="name"><code>Take Screenshot</code></span><span class="desc">截图存档，排查问题和留痕都用得上</span></div>
+</div>
+
+<div class="act-group"><h3>逻辑控制与常用</h3>
+<div class="act"><span class="name"><code>If</code> / <code>Else If</code> / <code>Switch</code></span><span class="desc">条件分支</span></div>
+<div class="act"><span class="name"><code>Repeat Number of Times</code></span><span class="desc">固定次数重复</span></div>
+<div class="act"><span class="name"><code>Try Catch</code></span><span class="desc">异常处理：出错走 Catch 分支</span></div>
+<div class="act"><span class="name"><code>Delay</code></span><span class="desc">等待固定秒数（能用 Check App State 就别用它）</span></div>
+<div class="act"><span class="name"><code>Message Box</code> / <code>Input Dialog</code></span><span class="desc">弹窗提示 / 运行时输入</span></div>
+<div class="act"><span class="name"><code>Write Line</code></span><span class="desc">往 Output 面板打日志，相当于 Debug.Print</span></div>
+<div class="act"><span class="name"><code>Get Username/Password</code></span><span class="desc">从 Windows 凭据管理器取账号密码，不把密码写死在流程里</span></div>
+<div class="act"><span class="name"><code>Save for Later</code></span><span class="desc">把当前值存成变量，后面活动再引用</span></div>
+</div>
+</section>
+
+<section id="faq">
+<h2><span class="no">03</span>问题检索</h2>
+<p class="sub">输入关键词实时过滤——试试「选择器」「Excel」「SAP」「密码」。多个词用空格隔开，需同时命中。</p>
+<div class="searchbox">
+<div class="searchrow">
+<input id="faqSearch" type="search" placeholder="搜问题：例如 找不到元素 / 随机失败 / 变量" autocomplete="off">
+<button id="faqClear" type="button">清空</button>
+</div>
+<div class="chips">
+<button class="chip" data-q="选择器">选择器</button>
+<button class="chip" data-q="Excel">Excel</button>
+<button class="chip" data-q="变量">变量</button>
+<button class="chip" data-q="等待">等待加载</button>
+<button class="chip" data-q="SAP">SAP</button>
+<button class="chip" data-q="密码">密码</button>
+<button class="chip" data-q="调试">调试</button>
+<button class="chip" data-q="录制">录制</button>
+</div>
+</div>
+<p class="count" id="faqCount"></p>
+<div id="faqList">
+
+<article class="faq" data-keywords="找不到元素 选择器失效 selector ui element not found 界面改版 重新指示">
+<h3>报错「找不到元素」，选择器失效了怎么办？</h3>
+<div class="tags"><span class="tag">界面操作</span><span class="tag">选择器</span></div>
+<p><b class="lbl">原因：</b>界面改版、窗口标题带动态编号（如日期、单据号）、元素文字变了，选择器里写死的属性对不上了。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>打开出问题活动的选择器编辑，删掉带动态值的属性（如含日期的 title），只留稳定的文字 / 控件类型。</li><li>删不干净就重新「指示」一遍该元素，再对比新旧选择器差异。</li><li>录制时优先点文字稳定的元素，避开带编号、带日期的标题栏。</li></ol>
+</article>
+
+<article class="faq" data-keywords="随机失败 时好时坏 等待 加载 delay check app state 超时 timeout 不稳定">
+<h3>流程时好时坏、随机失败，是什么原因？</h3>
+<div class="tags"><span class="tag">稳定性</span><span class="tag">等待</span></div>
+<p><b class="lbl">原因：</b>十有八九是没等界面加载完就操作。VBA 里数据瞬间到位，RPA 里系统 / 网页要时间，网速和机器负载一变就随机翻车。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>在关键 Click / Type Into 前加 <code>Check App State</code>，等目标元素出现再继续。</li><li>少用固定秒数的 <code>Delay</code>：等短了没用，等长了浪费时间。</li><li>给容易超时的活动适当调大超时，并用 Try Catch 包住做重试。</li></ol>
+</article>
+
+<article class="faq" data-keywords="excel 文件被占用 锁定 打不开 use excel file read only 只读 共享">
+<h3>Excel 文件被占用，流程打不开 / 写不进去？</h3>
+<div class="tags"><span class="tag">Excel</span><span class="tag">文件</span></div>
+<p><b class="lbl">原因：</b>文件正被人工打开、被上一个流程占着，或放在共享盘上被别人锁了。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>跑流程前先关掉自己打开的同名文件。</li><li>只读不写的场景，在 <code>Use Excel File</code> 里勾选只读模式，减少冲突。</li><li>先把源文件复制一份到本地临时目录再处理，处理完再写回 / 发出。</li><li>用 Try Catch 捕获占用错误，提示「请关闭文件后重试」而不是直接崩。</li></ol>
+</article>
+
+<article class="faq" data-keywords="变量 传不进去 plus菜单 save for later 作用域 找不到变量 引用">
+<h3>变量传不进去，下一步选不到上一步的值？</h3>
+<div class="tags"><span class="tag">变量</span><span class="tag">入门</span></div>
+<p><b class="lbl">原因：</b>上一步的输出没有保存成变量；或变量建在容器活动里面，出了容器就看不见。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>在产生值的活动里把输出「保存为变量」（Save for Later / 输出字段选新建变量）。</li><li>下一步点字段右侧的 Plus（+）菜单，从变量列表里选，不要手打变量名。</li><li>跨容器使用时，把变量建在更外层，或先在外层声明再在里面赋值。</li></ol>
+</article>
+
+<article class="faq" data-keywords="循环 最后一行 读不到 for each excel row 表头 headers 范围 range 空行">
+<h3>For Each Excel Row 读不到最后一行 / 漏行？</h3>
+<div class="tags"><span class="tag">Excel</span><span class="tag">循环</span></div>
+<p><b class="lbl">原因：</b>范围选错（选了固定区域而非整表）、表头设置不对，或数据中间有空行把范围截断了。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>范围优先选整张表 / 整个工作表，而不是写死的 B3:F10。</li><li>确认 Has headers 与实际表头一致：勾了表头，第一行不进循环。</li><li>清理数据中间的空行；或先用 <code>Find First/Last Data Row</code> 定出真实范围。</li></ol>
+</article>
+
+<article class="faq" data-keywords="type into 输入不全 丢字 中文 特殊字符 清空 empty field 模拟">
+<h3>Type Into 输入不全、丢字或中文乱码？</h3>
+<div class="tags"><span class="tag">界面操作</span><span class="tag">输入</span></div>
+<p><b class="lbl">原因：</b>输入太快目标应用跟不上；字段里有旧内容没清；或应用对模拟按键方式不友好。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>勾选清空字段（Empty field）再输入，避免新旧内容叠在一起。</li><li>输入前先 Click 一下字段确保焦点正确，输入后用 Get Text 读回来校验。</li><li>长文本 / 中文优先尝试剪贴板粘贴方式，或放慢输入速度。</li></ol>
+</article>
+
+<article class="faq" data-keywords="弹窗 挡住 对话框 确认框 popup 消息框 中断">
+<h3>系统弹窗挡住流程，后面的步骤全错位？</h3>
+<div class="tags"><span class="tag">界面操作</span><span class="tag">弹窗</span></div>
+<p><b class="lbl">原因：</b>保存确认、警告、登录过期等弹窗出现时机不固定，流程没处理就继续点，点到的全是弹窗。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>在容易弹窗的步骤后加 <code>Check App State</code> 检测弹窗，出现就 Click 确认 / 关闭。</li><li>把「关弹窗」做成一小段固定动作，每次关键操作后都过一遍。</li><li>能关掉的系统提示在应用设置里关掉，源头减少弹窗。</li></ol>
+</article>
+
+<article class="faq" data-keywords="调试 看变量值 message box write line 断点 output 面板 排查">
+<h3>怎么调试？想看某一步变量到底是多少</h3>
+<div class="tags"><span class="tag">调试</span><span class="tag">变量</span></div>
+<p><b class="lbl">原因：</b>流程是黑盒跑完的，不插探针就只能猜。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>在关键步骤后插 <code>Message Box</code> 把变量弹出来看，相当于 VBA 里 MsgBox 调试；正式跑之前删掉或禁用。</li><li>不想打断流程就用 <code>Write Line</code> 打到 Output 面板，相当于 Debug.Print。</li><li>右键活动可选「运行到此活动 / 从此活动运行」，分段验证，不用每次从头跑。</li><li>报错时先看错误信息和出错活动名，多数能直接定位。</li></ol>
+</article>
+
+<article class="faq" data-keywords="录制 步骤太多 清理 recorder app web recorder 多余 点击">
+<h3>录制生成的步骤太多、太乱，怎么清理？</h3>
+<div class="tags"><span class="tag">录制</span><span class="tag">入门</span></div>
+<p><b class="lbl">原因：</b>App/Web Recorder 会把每一次点击、滚动、聚焦都录下来，其中大半是多余动作。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>只保留真正改变状态的步骤：Click 按钮、Type Into 输入、Select Item 选择；纯滚动、重复聚焦直接删。</li><li>把录制时写死的值（日期、单据号、金额）换成变量或 Excel 单元格引用。</li><li>删一步跑一步，确认流程还通再删下一步，别一次性大删。</li></ol>
+</article>
+
+<article class="faq" data-keywords="密码 写死 明文 凭据 get username password 凭据管理器 安全 登录">
+<h3>密码不要写死在流程里，应该放哪？</h3>
+<div class="tags"><span class="tag">安全</span><span class="tag">密码</span></div>
+<p><b class="lbl">原因：</b>写死在流程文件里的密码，任何人打开项目都能看到，转发流程等于转发密码。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>用 <code>Get Username/Password</code> 活动，凭据存在 Windows 凭据管理器里，流程里只引用。</li><li>团队共用的凭据走公司统一的凭据管理（如 Orchestrator 资产），不要私下传文件。</li><li>已经写死过的密码，改掉并换新密码，不要只删流程里的明文。</li></ol>
+</article>
+
+<article class="faq" data-keywords="定时 自动运行 计划任务 assistant 触发器 trigger 每天 每周">
+<h3>怎么让流程定时自动运行？</h3>
+<div class="tags"><span class="tag">运行</span><span class="tag">定时</span></div>
+<p><b class="lbl">说明：</b>StudioX 项目以有人值守（attended）为主：在自己电脑上用 UiPath Assistant 启动，也可按计划触发；无人值守的服务器端调度通常由专业版流程 + Orchestrator 承担。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>先把流程发布 / 安装到 UiPath Assistant，确认手动能稳定跑通。</li><li>在 Assistant 或公司平台里给它设触发条件（定时、邮件到达等），具体以公司 UiPath 环境配置为准。</li><li>定时跑的流程务必加日志和失败通知，不然失败了没人知道。</li></ol>
+</article>
+
+<article class="faq" data-keywords="sap 界面自动化 gui 事务码 tcode 导出 ecc s4hana 表格 alv">
+<h3>SAP 界面自动化有什么注意事项？</h3>
+<div class="tags"><span class="tag">SAP</span><span class="tag">界面操作</span></div>
+<p><b class="lbl">原因：</b>SAP GUI 控件和普通 Windows 应用不同，表格（ALV）结构复杂；ECC 切 S/4HANA 后界面和事务码还可能变。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>优先用 SAP 自带导出（列表导出 Excel / 本地文件），机器人只做导出后的整理，少在 ALV 表格里逐格抄数。</li><li>能用事务码直达就别层层点菜单：命令框输入事务码更稳。</li><li>选择器避开带系统名、客户端号的窗口标题，换环境（测试 / 生产）才不失效。</li><li>S/4 切换后先在测试环境把流程全跑一遍，界面变化最容易让选择器翻车。</li></ol>
+</article>
+
+<article class="faq" data-keywords="excel 公式 写入 write cell 等号 计算 结果不对 文本">
+<h3>Write Cell 写公式进去，结果不对 / 显示成文本？</h3>
+<div class="tags"><span class="tag">Excel</span><span class="tag">公式</span></div>
+<p><b class="lbl">原因：</b>公式没以等号开头被当文本；或写入时单元格格式是文本；或公式里用了中文标点。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>公式以 <code>=</code> 开头，逗号、引号用英文半角。</li><li>先在 Excel 里手工验证公式，再原样搬进流程。</li><li>读结果时用 <code>Read Cell Value</code> 读计算后的值，别读公式本身（那是 Read Cell Formula）。</li></ol>
+</article>
+
+<article class="faq" data-keywords="邮件 附件 保存 save email attachments outlook 遍历 for each email">
+<h3>批量保存 Outlook 邮件附件怎么做？</h3>
+<div class="tags"><span class="tag">邮件</span><span class="tag">附件</span></div>
+<p><b class="lbl">做法：</b>这是 StudioX 的经典场景，有现成的常用场景（Common Scenarios）可套。</p>
+<ol><li><code>Use Desktop Outlook App</code> 指定账户和文件夹。</li><li>里面放 <code>For Each Email</code> 逐封遍历，条件里筛发件人 / 主题关键词。</li><li>每封邮件用 <code>Save Email Attachments</code> 存到目标文件夹；重名时加日期后缀防覆盖。</li><li>存完后用 <code>For Each File in Folder</code> 接着处理这些附件。</li></ol>
+</article>
+
+<article class="faq" data-keywords="文件 重命名 批量 日期 rename move file 文件夹 归档">
+<h3>批量重命名 / 按日期归档文件怎么做？</h3>
+<div class="tags"><span class="tag">文件</span><span class="tag">批量</span></div>
+<p><b class="lbl">做法：</b></p>
+<ol><li><code>For Each File in Folder</code> 遍历源文件夹。</li><li>用 <code>Rename File</code> 或 <code>Move File</code> 改名 / 移动，新名字里拼上日期和原文件名。</li><li>归档目录先用 <code>Folder Exists</code> 判断，不存在就 <code>Create Folder</code>。</li><li>先拿 3 个测试文件跑通再放全量，批量改名没有撤销键。</li></ol>
+</article>
+
+<article class="faq" data-keywords="try catch 异常处理 报错 继续运行 跳过 重试 错误处理">
+<h3>某一步失败了，怎么让流程跳过继续跑？</h3>
+<div class="tags"><span class="tag">异常处理</span><span class="tag">稳定性</span></div>
+<p><b class="lbl">原因：</b>默认一步报错全流程停。批处理场景（逐行、逐文件）里，一条坏数据不该拖死整批。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>把容易失败的步骤放进 <code>Try Catch</code> 的 Try 里，Catch 里记录失败项（写日志 / 写 Excel 一列标记）。</li><li>循环里用 Try Catch 包住单条处理，失败跳过这一条继续下一条。</li><li>跑完汇总失败清单发出来，人工只处理失败的那几条。</li></ol>
+</article>
+
+<article class="faq" data-keywords="下拉框 select item 选不到 选项 动态加载">
+<h3>下拉框 Select Item 选不到想要的选项？</h3>
+<div class="tags"><span class="tag">界面操作</span><span class="tag">下拉框</span></div>
+<p><b class="lbl">原因：</b>选项是动态加载的还没出来；或选项文字带空格 / 前缀，与要选的值不完全一致。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>先 Click 展开下拉，等选项出现后再 Select Item。</li><li>核对选项原文（空格、大小写、全半角），用界面上看到的文字原样选。</li><li>实在选不动时退回键盘：Type Into 输入首字母 + 回车确认。</li></ol>
+</article>
+
+<article class="faq" data-keywords="该不该用 rpa 选流程 powerquery vba 替代 判断 场景">
+<h3>这个活到底该不该用 RPA？</h3>
+<div class="tags"><span class="tag">选型</span><span class="tag">入门</span></div>
+<p><b class="lbl">判断标准：</b>RPA 是最后手段，能用查询 / 接口解决的不要让机器人点屏幕。</p>
+<ol><li>值得 RPA：规则固定、重复量大、跨系统搬运（SAP 导出 → Excel 整理 → 发邮件）。</li><li>不值得：纯 Excel 计算（PowerQuery / VBA 更稳）、规则天天变、一年只跑两次。</li><li>先问一句：这个数据能不能直接导出 / 查询拿到？能，就只自动化导出之后的部分。</li></ol>
+</article>
+
+</div>
+<div class="noresult" id="faqNoResult">没有匹配的问题。换个关键词试试，或把问题记下来——解答后补进本站，下次就能搜到了。</div>
+</section>
+
+<section id="tips">
+<h2><span class="no">04</span>邪修学习法</h2>
+<p class="sub">有 VBA 底子的人不用按零基础路线学网课。边做边查，问题驱动。</p>
+<div class="steps">
+<div class="step"><h3>不学，只搜活动</h3><p>想做什么就在活动面板搜关键词：读 Excel 搜 read，循环搜 for each，发邮件搜 mail。活动命名就是大白话，搜到拖进来，参数都有提示。</p></div>
+<div class="step"><h3>录制大法</h3><p>用 App/Web Recorder 手动操作一遍自动生成流程，再删多余步骤、把写死的值换成变量。比从零搭快得多，尤其适合不知道活动名的界面操作。</p></div>
+<div class="step"><h3>把 AI 当外挂大脑</h3><p>卡住了别查文档，直接问：「StudioX 里怎么把差异率超 5% 的行写到另一个表？」要活动名 + 参数，照着拖。注意 AI 偶尔会编出不存在的活动，搜不到就多半是编的。</p></div>
+<div class="step"><h3>只记三个保命招</h3><p>随机失败 → 没等加载，加 Check App State；找不到元素 → 选择器失效，重新指示；数据对不上 → Message Box 弹变量看。其他现查。</p></div>
+<div class="step"><h3>建模板库</h3><p>每跑通一个流程存一份副本。新需求先翻旧流程复制改：第二个流程一半是抄第一个的，第十个基本全是拼的。</p></div>
+<div class="step"><h3>小步验证</h3><p>先做 10 分钟能跑通的小流程，成功再扩展。批量操作先拿 3 条数据试，确认无误再放全量。</p></div>
+</div>
+</section>
+
+<section id="resources">
+<h2><span class="no">05</span>官方资源</h2>
+<p class="sub">只看最短的那部分：前两门课看完就开始拿真实流程练，剩下的当字典查。</p>
+<div class="res">
+<a class="card" href="https://academy.uipath.com/courses/build-your-first-automation-in-studiox" target="_blank" rel="noopener"><h3>Build your first automation in StudioX</h3><p>UiPath Academy 入门课（约 2 小时）：装软件 + 搭前两个流程，手感从这里来。</p></a>
+<a class="card" href="https://academy.uipath.com/learning-plans/desktop-automation-citizen-developer-foundation" target="_blank" rel="noopener"><h3>Citizen Developer Foundation 学习计划</h3><p>完整的 StudioX 学习路径（8 门课），不用全刷，遇到问题回来查对应章节。</p></a>
+<a class="card" href="https://docs.uipath.com/studiox/standalone/2022.10/user-guide/automation-basics" target="_blank" rel="noopener"><h3>StudioX 官方文档 · Automation Basics</h3><p>活动、变量、常用场景等基础概念的官方说明。</p></a>
+</div>
+</section>
+
+<footer>
+<p><b>来源</b>（活动名与功能说明以 UiPath 官方文档为准，2026-12-21 查阅）：</p>
+<ul>
+<li>UiPath Docs — StudioX Automation Basics：https://docs.uipath.com/studiox/standalone/2022.10/user-guide/automation-basics</li>
+<li>UiPath Docs — StudioX Excel Automation：https://docs.uipath.com/studiox/standalone/2023.10/user-guide/excel-automation</li>
+<li>UiPath Docs — StudioX UI Automation：https://docs.uipath.com/studiox/standalone/2023.10/user-guide/ui-automation</li>
+<li>UiPath Docs — StudioX Mail Automation：https://docs.uipath.com/studiox/standalone/2023.4/user-guide/mail-automation</li>
+<li>UiPath Docs — StudioX File Automation：https://docs.uipath.com/studiox/standalone/2020.10/user-guide/file-automation</li>
+<li>UiPath Docs — StudioX Common Activities：https://docs.uipath.com/studiox/standalone/2023.10/user-guide/common-activities</li>
+<li>UiPath Docs — StudioX FAQ（StudioX 与 Studio 的关系）：https://docs.uipath.com/studiox/standalone/2022.4/user-guide/frequently-asked-questions</li>
+<li>UiPath Docs — StudioX Automation Best Practices：https://docs.uipath.com/studiox/standalone/2024.10/user-guide/automation-best-practices</li>
+<li>UiPath Academy — StudioX 课程与学习计划（链接见上方官方资源）</li>
+</ul>
+<p style="margin-top:10px">本站为内部学习整理，内容基于公开官方资料，不含公司内部信息。不同 UiPath 版本界面与活动名可能略有差异，以实际环境为准。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var input=document.getElementById('faqSearch');
+  var clearBtn=document.getElementById('faqClear');
+  var count=document.getElementById('faqCount');
+  var noResult=document.getElementById('faqNoResult');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#faqList .faq'));
+  // Precompute searchable text per card: keywords + visible text, lowercased.
+  cards.forEach(function(c){
+    c._search=((c.getAttribute('data-keywords')||'')+' '+c.textContent).toLowerCase();
+  });
+  function apply(){
+    var q=input.value.trim().toLowerCase();
+    var terms=q?q.split(/\s+/):[];
+    var shown=0;
+    cards.forEach(function(c){
+      var hit=terms.every(function(t){return c._search.indexOf(t)!==-1;});
+      c.classList.toggle('hidden',!hit);
+      if(hit)shown++;
+    });
+    count.textContent=q?('找到 '+shown+' 个问题（共 '+cards.length+' 个）'):('共 '+cards.length+' 个问题');
+    noResult.style.display=(shown===0)?'block':'none';
+  }
+  input.addEventListener('input',apply);
+  clearBtn.addEventListener('click',function(){input.value='';apply();input.focus();});
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(chip){
+    chip.addEventListener('click',function(){
+      input.value=chip.getAttribute('data-q')||'';
+      apply();
+      document.getElementById('faq').scrollIntoView({behavior:'smooth'});
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
