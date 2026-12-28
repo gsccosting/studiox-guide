@@ -135,6 +135,8 @@ footer li{margin:4px 0 4px 18px;word-break:break-all}
 <div class="act"><span class="name"><code>Find First/Last Data Row</code></span><span class="desc">找数据起始 / 结束行，定循环范围</span></div>
 <div class="act"><span class="name"><code>Find/Replace Value</code></span><span class="desc">查找替换单元格内容</span></div>
 <div class="act"><span class="name"><code>Create Pivot Table</code></span><span class="desc">创建数据透视表</span></div>
+<div class="act"><span class="name"><code>Filter</code> / <code>Filter Data Table</code></span><span class="desc">按条件筛选行：前者在 Excel 里筛，后者筛已读入的数据表（2026-12-28 新增）</span></div>
+<div class="act"><span class="name"><code>Remove Duplicates</code> / <code>Sort Range</code></span><span class="desc">删除指定区域的重复行 / 对区域排序（2026-12-28 新增）</span></div>
 </div>
 
 <div class="act-group"><h3>文件与文件夹</h3>
@@ -341,6 +343,36 @@ footer li{margin:4px 0 4px 18px;word-break:break-all}
 <ol><li>值得 RPA：规则固定、重复量大、跨系统搬运（SAP 导出 → Excel 整理 → 发邮件）。</li><li>不值得：纯 Excel 计算（PowerQuery / VBA 更稳）、规则天天变、一年只跑两次。</li><li>先问一句：这个数据能不能直接导出 / 查询拿到？能，就只自动化导出之后的部分。</li></ol>
 </article>
 
+<article class="faq" data-keywords="筛选 filter filter data table 只保留 条件 excel 行 供应商 日期">
+<h3>Excel 只想保留符合条件的行，用 Filter 还是 Filter Data Table？（2026-12-28 新增）</h3>
+<div class="tags"><span class="tag">Excel</span><span class="tag">筛选</span></div>
+<p><b class="lbl">区别：</b><code>Filter</code> 是 Excel 活动，在 <code>Use Excel File</code> 里面对工作表区域按列筛选；<code>Filter Data Table</code> 是数据活动，筛已经读入内存的数据表（DataTable），不直接改 Excel 文件。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>结果还要留在 Excel / 导出 CSV：先 <code>Copy/Paste Range</code> 复制一份，再用 <code>Filter</code> 按列加条件（可叠加多个 Filter，如行业 + 日期），别在源数据上直接筛。</li><li>数据已用 <code>Read Range</code> 读成数据表、后面还要逐行处理：用 <code>Filter Data Table</code> 先把不符合的行剔掉，再循环，少跑很多无用行。</li><li>筛完先数行数（Message Box / Write Line）再往下走，条件写反是筛选最常见的坑。</li></ol>
+</article>
+
+<article class="faq" data-keywords="去重 重复行 remove duplicates duplicate excel 删除重复 唯一">
+<h3>Excel 重复行怎么批量删除？（2026-12-28 新增）</h3>
+<div class="tags"><span class="tag">Excel</span><span class="tag">去重</span></div>
+<p><b class="lbl">做法：</b>用 Excel 活动 <code>Remove Duplicates</code>，删除指定区域中的重复行。</p>
+<ol><li>先复制一份源数据再去重——删掉的行找不回来。</li><li>在 <code>Use Excel File</code> 里加 <code>Remove Duplicates</code>，选区域，并确认按哪些列判定重复（只按物料号，还是整行都一样才算重复）；新版可选择比较全部列。</li><li>需要排序时配合 <code>Sort Range</code>，先排序再去重，结果更易核对。</li><li>去重前后各记一次行数，差值对不上预期就停下来查判定列。</li></ol>
+</article>
+
+<article class="faq" data-keywords="文件不存在 文件夹不存在 file exists folder exists create folder if 判断 新建目录">
+<h3>文件 / 文件夹不存在时流程报错，怎么先判断再走？（2026-12-28 新增）</h3>
+<div class="tags"><span class="tag">文件</span><span class="tag">条件判断</span></div>
+<p><b class="lbl">原因：</b>直接往不存在的目录存文件、或打开不存在的文件，活动会直接报错停流程。</p>
+<p><b class="lbl">解法：</b></p>
+<ol><li>先用 <code>File Exists</code>（文件）或 <code>Folder Exists</code>（文件夹）检查路径，把结果保存为变量（存在为 TRUE、不存在为 FALSE）。</li><li>后面接 <code>If</code> 活动：Condition 里选这个变量判断 is true；Then 分支放「已存在」的处理，Else 分支放「不存在」的处理（如 <code>Create Folder</code> 新建带日期的归档目录）。</li><li>路径里带日期时，用 Text Builder 拼文本 + Project Notebook 的日期公式，不要把日期写死。</li></ol>
+</article>
+
+<article class="faq" data-keywords="get text 抓文字 读取界面 回填 excel 屏幕 文字 提取 编号">
+<h3>怎么把屏幕上显示的文字抓回来填进 Excel？（2026-12-28 新增）</h3>
+<div class="tags"><span class="tag">界面操作</span><span class="tag">Get Text</span></div>
+<p><b class="lbl">做法：</b>用 <code>Get Text</code> 读取界面元素显示的文字，再写回 Excel 当前行。</p>
+<ol><li>在 <code>Use Application/Browser</code> 里加 <code>Get Text</code>，点 Indicate target on screen 指示要抓的文字；旁边有固定标签时，把标签设为锚点（anchor），值变化时才认得准。</li><li>Save to 选当前行对应列（如 CurrentRow 的「单据号」列），或先 Save for Later 存成变量再 <code>Write Cell</code>。</li><li>抓之前先用 <code>Check App State</code> 等结果出现，抓到空值多半是没等加载完。</li><li>整张界面表格不要逐格 Get Text，改用 <code>Extract Table Data</code> 整表抓。</li></ol>
+</article>
+
 </div>
 <div class="noresult" id="faqNoResult">没有匹配的问题。换个关键词试试，或把问题记下来——解答后补进本站，下次就能搜到了。</div>
 </section>
@@ -376,7 +408,7 @@ footer li{margin:4px 0 4px 18px;word-break:break-all}
 <a href="https://github.com/gsccosting/studiox-guide/issues" target="_blank" rel="noopener" style="display:inline-block;margin-left:10px;color:#0f766e;text-decoration:none;font-weight:600">查看已有问题</a>
 </section>
 <footer>
-<p><b>来源</b>（活动名与功能说明以 UiPath 官方文档为准，2026-12-21 查阅）：</p>
+<p><b>来源</b>（活动名与功能说明以 UiPath 官方文档为准，2026-12-21 查阅，2026-12-28 补充）：</p>
 <ul>
 <li>UiPath Docs — StudioX Automation Basics：https://docs.uipath.com/studiox/standalone/2022.10/user-guide/automation-basics</li>
 <li>UiPath Docs — StudioX Excel Automation：https://docs.uipath.com/studiox/standalone/2023.10/user-guide/excel-automation</li>
@@ -387,6 +419,11 @@ footer li{margin:4px 0 4px 18px;word-break:break-all}
 <li>UiPath Docs — StudioX FAQ（StudioX 与 Studio 的关系）：https://docs.uipath.com/studiox/standalone/2022.4/user-guide/frequently-asked-questions</li>
 <li>UiPath Docs — StudioX Automation Best Practices：https://docs.uipath.com/studiox/standalone/2024.10/user-guide/automation-best-practices</li>
 <li>UiPath Academy — StudioX 课程与学习计划（链接见上方官方资源）</li>
+<li>UiPath Docs — StudioX Data Automation（Filter Data Table 等，2026-12-28 新增）：https://docs.uipath.com/studiox/standalone/2024.10/user-guide/data-automation</li>
+<li>UiPath Docs — StudioX Excel Automation（Filter / Remove Duplicates / Sort Range，2026-12-28 新增）：https://docs.uipath.com/studiox/standalone/2023.10/user-guide/excel-automation</li>
+<li>UiPath Docs — StudioX Tutorial: Filtering Data in Excel（2026-12-28 新增）：https://docs.uipath.com/studiox/standalone/2024.10/user-guide/tutorial-filtering-data-in-excel</li>
+<li>UiPath Docs — File Exists 活动 / Tutorial: Working With Files and Folders（Folder Exists + If + Create Folder，2026-12-28 新增）：https://docs.uipath.com/activities/other/latest/workflow/file-exists-x ；https://docs.uipath.com/studiox/standalone/2022.4/user-guide/tutorial-working-with-files-folders</li>
+<li>UiPath Docs — StudioX Tutorial: Iterating Through Rows in a Table（If + Get Text 回填，2026-12-28 新增）：https://docs.uipath.com/studiox/standalone/2024.10/user-guide/tutorial-iterating-trough-rows-in-a-table</li>
 </ul>
 <p style="margin-top:10px">本站为内部学习整理，内容基于公开官方资料，不含公司内部信息。不同 UiPath 版本界面与活动名可能略有差异，以实际环境为准。</p>
 </footer>
