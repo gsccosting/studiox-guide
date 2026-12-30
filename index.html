@@ -75,6 +75,23 @@ td code,.act code{background:var(--orange-l);color:#9a3412;padding:1px 6px;borde
 .res a.card:hover{text-decoration:none;border-color:var(--teal)}
 footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13.5px}
 footer li{margin:4px 0 4px 18px;word-break:break-all}
+.route-t{font-size:19px;color:var(--teal-d);margin:26px 0 12px}
+.steps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.tstep{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.tstep p{font-size:14.5px;color:#374151;margin-top:10px}
+.tstep .ok{display:block;color:var(--teal-d);font-weight:600;margin-top:4px}
+.mock{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#f8fafc}
+.mock-bar{background:#e2e8f0;color:#334155;font-size:12.5px;font-weight:700;padding:6px 10px}
+.mock-body{padding:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-height:86px}
+.mock-body.cols{display:grid;grid-template-columns:1fr 1fr 1fr}
+.zone{border:1px dashed #94a3b8;border-radius:8px;padding:10px 6px;text-align:center;font-size:13px;background:#fff}
+.chip2{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px;font-size:13.5px}
+.field{width:100%;font-size:13.5px;color:#475569}
+.pad{background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:2px 8px;color:var(--ink)}
+.ring{outline:3px solid #dc2626;outline-offset:2px;border-radius:6px}
+.mini{font-size:12.5px}
+.mini th,.mini td{padding:5px 8px}
+.vba{background:var(--teal-l);border-radius:8px;padding:10px 14px;font-size:14px;margin-top:12px;color:var(--teal-d)}
 @media(max-width:640px){.hero h1{font-size:27px}.act .name{min-width:0}nav .links a{padding:4px 7px;font-size:13px}}
 </style>
 </head>
@@ -82,15 +99,55 @@ footer li{margin:4px 0 4px 18px;word-break:break-all}
 <nav><div class="inner">
 <div class="brand">StudioX <span>学习站</span></div>
 <div class="links">
-<a href="#concepts">基本概念</a><a href="#activities">活动速查</a><a href="#faq">问题检索</a><a href="#tips">邪修学习法</a><a href="#resources">官方资源</a>
+<a href="#tutorial">手把手教程</a><a href="#concepts">基本概念</a><a href="#activities">活动速查</a><a href="#faq">问题检索</a><a href="#tips">邪修学习法</a><a href="#resources">官方资源</a>
 </div></div></nav>
 <div class="wrap">
 <header class="hero">
 <div class="kicker">UiPath StudioX · RPA 入门</div>
 <h1>给会 VBA 的财务人的<br>StudioX 入门 + 问题检索</h1>
 <p>不用从零学编程：把 VBA 逻辑翻译成拖拽活动。遇到问题先在这里搜，搜不到再问人——本站的问题库会越用越全。</p>
-<div class="cta"><a class="btn btn-o" href="#faq">先搜问题</a><a class="btn btn-w" href="#concepts">从概念开始</a></div>
+<div class="cta"><a class="btn btn-o" href="#tutorial">手把手教程</a><a class="btn btn-w" href="#faq">先搜问题</a><a class="btn btn-w" href="#concepts">从概念开始</a></div>
 </header>
+
+<section id="tutorial">
+<h2><span class="no">00</span>手把手教程</h2>
+<p class="sub">纯小白路线：一张图一步，红圈就是要点的地方。每步只做一件事，做完看「算对」再下一步。</p>
+
+<h3 class="route-t">路线一 · 第一次打开 StudioX</h3>
+<div class="steps2">
+<div class="tstep"><div class="mock"><div class="mock-bar">UiPath StudioX</div><div class="mock-body"><span class="chip2 ring">Blank Task</span><span class="chip2">Excel 模板</span><span class="chip2">Outlook 模板</span></div></div><p><b>1. 新建项目</b>：打开 StudioX，点 <b>Blank Task</b>（空白任务）。<span class="ok">算对：进入设计器，中间是一块空白画布。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">新建任务</div><div class="mock-body"><div class="field">名称 <span class="ring pad">我的第一个流程</span></div><span class="chip2 ring">Create 创建</span></div></div><p><b>2. 起名创建</b>：名称填「我的第一个流程」，点 Create。<span class="ok">算对：顶部出现项目名，左侧活动面板能搜活动。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">设计器三区</div><div class="mock-body cols"><div class="zone ring">活动面板<br><small>左边：拖活动</small></div><div class="zone">画布<br><small>中间：流程</small></div><div class="zone">属性<br><small>右边：填参数</small></div></div></div><p><b>3. 认识界面</b>：左活动、中间画布、右属性。以后所有操作都是「左边拖、中间排、右边填」。<span class="ok">算对：能说出三区各干什么。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">活动面板搜索</div><div class="mock-body"><div class="field ring">🔍 Message Box</div><span class="chip2">Message Box 弹窗</span></div></div><p><b>4. 拖第一个活动</b>：左上搜索 <b>Message Box</b>，拖到画布中间的 + 号处。<span class="ok">算对：画布出现一张 Message Box 卡片。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">Message Box 卡片</div><div class="mock-body"><div class="field">Text <span class="ring pad">你好，StudioX</span></div></div></div><p><b>5. 填一句话</b>：在卡片 Text 里填「你好，StudioX」。<span class="ok">算对：卡片上能看到这句话。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">顶部工具栏</div><div class="mock-body"><span class="chip2">💾 Save 保存</span><span class="chip2 ring">▶ Run 运行</span></div></div><p><b>6. 保存并运行</b>：先 Ctrl+S 保存，再点顶部 <b>Run</b>。<span class="ok">算对：弹出「你好，StudioX」，点 OK 结束。第一个流程跑通了。</span></p></div>
+</div>
+<p class="vba">VBA 对应：新建项目 = 新建 Sub；拖活动 = 写语句；Run = F5。</p>
+
+<h3 class="route-t">路线二 · StudioX + Excel（CSC 下载后处理）</h3>
+<p class="sub">场景：CSC 文件已下载到本地，逐行读物料和成本，算完写回一列。文件在本地处理。</p>
+<div class="steps2">
+<div class="tstep"><div class="mock"><div class="mock-bar">活动面板</div><div class="mock-body"><span class="chip2 ring">Use Excel File</span></div></div><p><b>1. 打开文件</b>：拖 <b>Use Excel File</b> 到画布，点文件夹图标选 CSC 文件。<span class="ok">算对：卡片显示文件名，后面活动都拖进它里面。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">Excel 表格</div><div class="mock-body"><table class="mini"><tr><th></th><th>A 物料</th><th>G CSC</th><th>H Lot</th></tr><tr><td>2</td><td class="ring">ABC-001</td><td>1200</td><td>100</td></tr></table></div></div><p><b>2. 先看表结构</b>：确认物料、CSC、Lot Size 在哪几列（示例 A/G/H）。<span class="ok">算对：列位置记下来，后面照填。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">Read Cell Value</div><div class="mock-body"><div class="field">Cell <span class="ring pad">A2</span></div><div class="field">保存为 <span class="pad">Material</span></div></div></div><p><b>3. 读一个单元格</b>：拖 <b>Read Cell Value</b> 进 Use Excel File，Cell 填 A2，输出保存为变量 Material。<span class="ok">算对：变量名出现在卡片上。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">For Each Excel Row</div><div class="mock-body"><div class="field">范围 <span class="ring pad">Sheet1</span></div><div class="zone">↻ 每一行执行里面活动</div></div></div><p><b>4. 逐行循环</b>：拖 <b>For Each Excel Row</b>，选工作表；之后读写都用 CurrentRow 取当前行列值。<span class="ok">算对：循环卡片包住后续活动。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">Write Cell</div><div class="mock-body"><div class="field">Cell <span class="ring pad">I2</span></div><div class="field">Value <span class="pad">CSC ÷ Lot</span></div></div></div><p><b>5. 写结果</b>：循环里拖 <b>Write Cell</b>，把 per unit（CSC÷Lot）写回结果列。<span class="ok">算对：先只跑 3 行，结果列有数。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">Use Excel File 属性</div><div class="mock-body"><div class="field ring">☑ Save changes 保存更改</div></div></div><p><b>6. 保存关闭</b>：勾选 Save changes，Run 全量。<span class="ok">算对：打开文件抽查 3 行，手算一致。</span></p></div>
+</div>
+<p class="vba">VBA 对应：Use Excel File = Workbooks.Open；For Each Excel Row = For Each Row；Write Cell = Cells(r,c)=。</p>
+
+<h3 class="route-t">路线三 · StudioX + SAP（自己账号权限内）</h3>
+<div class="note" style="margin-bottom:14px">只做自己账号权限内的事，遵守公司内规；不保存密码到流程里，登录用自己手动输或公司批准的方式。</div>
+<div class="steps2">
+<div class="tstep"><div class="mock"><div class="mock-bar">活动面板</div><div class="mock-body"><span class="chip2 ring">Use Application / Browser</span></div></div><p><b>1. 打开 SAP</b>：拖 <b>Use Application</b>，Indicate 指向已打开的 SAP GUI 窗口。<span class="ok">算对：卡片显示 SAP 窗口名。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">SAP 登录</div><div class="mock-body"><div class="field">用户 <span class="pad">自己的账号</span></div><div class="field">密码 <span class="ring pad">手动输入</span></div></div></div><p><b>2. 登录</b>：账号密码自己输，不写进流程。<span class="ok">算对：进入 SAP Easy Access 主界面。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">SAP 命令框</div><div class="mock-body"><div class="field ring">/n + 事务码</div><span class="chip2">Enter ↵</span></div></div><p><b>3. 进事务</b>：Type Into 活动往左上命令框填事务码（如下载类事务），按 Enter。<span class="ok">算对：打开目标查询界面。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">SAP 查询条件</div><div class="mock-body"><div class="field">Plant <span class="ring pad">填工厂</span></div><div class="field">日期 <span class="pad">填期间</span></div></div></div><p><b>4. 填字段</b>：每个字段一个 Type Into，Indicate 点中字段再填值。<span class="ok">算对：运行前逐项核对条件。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">SAP 工具栏</div><div class="mock-body"><span class="chip2 ring">▶ Execute 执行 (F8)</span><span class="chip2">导出</span></div></div><p><b>5. 执行导出</b>：Click 活动点 Execute，等结果出来再点导出/下载，存到本地固定文件夹。<span class="ok">算对：本地出现下载文件，打开抽查行数。</span></p></div>
+<div class="tstep"><div class="mock"><div class="mock-bar">收尾</div><div class="mock-body"><span class="chip2 ring">Close 关闭 SAP 窗口</span></div></div><p><b>6. 关闭</b>：下载文件接路线二处理；SAP 窗口关闭，流程结束。<span class="ok">算对：文件在本地、SAP 已退出。</span></p></div>
+</div>
+<p class="vba">VBA 对应：Indicate = 定位控件；Type Into = SendKeys 的可靠版；Click = 点按钮。下载后的 Excel 处理接路线二。</p>
+</section>
 
 <section id="concepts">
 <h2><span class="no">01</span>基本概念</h2>
